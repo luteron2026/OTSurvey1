@@ -158,6 +158,16 @@
 
   .scope-tabs button:hover { color: var(--ink); }
 
+  /* Three tabs: keep each label on one line at phone width. */
+  @media (max-width: 420px) {
+    .scope-tabs { gap: 16px; }
+    .scope-tabs button { font-size: 14.5px; white-space: nowrap; }
+  }
+  @media (max-width: 360px) {
+    .scope-tabs { gap: 10px; }
+    .scope-tabs button { font-size: 13px; }
+  }
+
   .scope-tabs button[aria-selected="true"] {
     color: var(--ink);
     border-bottom-color: var(--accent);
@@ -1170,13 +1180,14 @@
       <span id="weekSummary"></span>
     </div>
     <p class="how-to">
-      <strong>Class Notes</strong> and <strong>Midterm Review</strong> are separate tabs, each with their own Cards / List / Quiz. <strong>Cards</strong> flip one at a time. <strong>List</strong> shows everything at once, grouped by book or section. <strong>Quiz</strong> tests you &mdash; pick what to study below and either type your answers and grade yourself or switch to multiple choice.
+      <strong>Class Notes</strong>, <strong>Midterm Review</strong> and <strong>Final Review</strong> are separate tabs, each with their own Cards / List / Quiz. <strong>Cards</strong> flip one at a time. <strong>List</strong> shows everything at once, grouped by book or section. <strong>Quiz</strong> tests you &mdash; pick what to study below and either type your answers and grade yourself or switch to multiple choice.
     </p>
   </header>
 
   <nav class="scope-tabs" role="tablist" aria-label="Study set">
     <button type="button" id="scopeClassBtn" role="tab" aria-selected="true">Class Notes</button>
     <button type="button" id="scopeMidtermBtn" role="tab" aria-selected="false">Midterm Review</button>
+    <button type="button" id="scopeFinalBtn" role="tab" aria-selected="false">Final Review</button>
   </nav>
 
   <div class="controls">
@@ -1812,7 +1823,221 @@
     { id: "mt-levirate-marriage", week: 112, book: "Midterm Review", label: "Miscellaneous", tag: "Fact", front: "What is at the heart of a levirate marriage?",
       back: ["A sacrificial love."] },
     { id: "mt-exodus-dynasty", week: 112, book: "Midterm Review", label: "Miscellaneous", tag: "Fact", front: "Which Egyptian dynasty does the book of Exodus occur in?",
-      back: ["The 18th Dynasty — the world's first superpower."] }
+      back: ["The 18th Dynasty — the world's first superpower."] },
+
+    // ===== Final Exam Review =====
+    // A compiled practice set built from the OTS1 Final Exam Study Guide,
+    // organized into the study guide's own sections, same as Midterm Review.
+    // Most answers duplicate cards already above, sourced from your class
+    // notes. Answers ending in "(Not in your class notes yet ... verify)"
+    // fill topics your notes don't cover with general Old Testament
+    // background, and "(Inference from your class notes ... verify)" marks
+    // answers pieced together from your notes. Neither is confirmed from the
+    // lectures, so double-check them before trusting them on the exam.
+
+    // Section: Significance
+    { id: "fe-tabernacle-design", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What is the tabernacle designed to look like?",
+      back: ["The Garden of Eden."] },
+    { id: "fe-tabernacle-location", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "Where was the tabernacle placed in the camp in Numbers?",
+      back: ["At the center of the camp."] },
+    { id: "fe-passover", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What does the Passover teach you?",
+      back: ["That God requires a sacrifice to avert His wrath."] },
+    { id: "fe-gibeah", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What do the events at Gibeah in Judges 19 show?",
+      back: ["That Israel has become as wicked as Sodom and Gomorrah.", "(Background: Gibeah is also Saul's hometown — 1 Samuel 10:26. Check whether the lecture ties the two together.)"] },
+    { id: "fe-grain-offering", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What does the grain offering symbolize?",
+      back: ["Gratitude and thanksgiving."] },
+    { id: "fe-burnt-offering", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What does the whole burnt offering symbolize?",
+      back: ["The person being totally dedicated and set apart to God."] },
+    { id: "fe-peace-offering", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What does the peace offering symbolize?",
+      back: ["Fellowship with God."] },
+    { id: "fe-sin-offering", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What kind of sin does the sin offering deal with, and what does it depict?",
+      back: ["Unintentional sin.", "It depicts penal substitution."] },
+    { id: "fe-guilt-offering", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What kind of sin does the guilt offering deal with?",
+      back: ["Unintentional sin."] },
+    { id: "fe-central-campaign", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What is the first of the three military campaigns in Joshua, and what does it teach?",
+      back: ["The Central Campaign.", "It teaches that God is central."] },
+    { id: "fe-southern-campaign", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What is the second of the three military campaigns in Joshua, and what does it teach?",
+      back: ["The Southern Campaign.", "It teaches the intensity of God's power."] },
+    { id: "fe-northern-campaign", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What does the Northern Campaign in Joshua demonstrate?",
+      back: ["The breadth of God's power."] },
+    { id: "fe-law-points-demands", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What does the Law demand, and what does it point to?",
+      back: ["It demands obedience from the heart — a circumcised heart (Deuteronomy 10:16).", "Since the law cannot save Israel, it points to what God Himself must do: circumcise the heart (Deuteronomy 30:6), give His Spirit (Numbers 11:29), and send the Prophet like Moses (Deuteronomy 18:18).", "(Inference from your class notes — verify the professor's exact wording.)"] },
+    { id: "fe-deut-constitution", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What kind of governing document is the Book of Deuteronomy?",
+      back: ["A constitution."] },
+    { id: "fe-deut-sermon", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "Deuteronomy is preached to Israel as what?",
+      back: ["A sermon."] },
+    { id: "fe-penal-substitution", week: 201, book: "Final Exam Review", label: "Significance", tag: "Definition", front: 'What is "penal substitution"?',
+      back: ["The concept of a life for a life."] },
+    { id: "fe-oracle-1", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "Where is Balaam's first oracle found, and what does it teach?",
+      back: ["Numbers 23:7-10.", "Israel will be blessed."] },
+    { id: "fe-oracle-2", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "Where is Balaam's second oracle found, and what does it teach?",
+      back: ["Numbers 23:18-24.", "God has secured Israel's destiny."] },
+    { id: "fe-oracle-3", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "Where is Balaam's third oracle found, and what does it teach?",
+      back: ["Numbers 24:3-9.", "Israel's destiny will be glorious."] },
+    { id: "fe-oracle-4", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "Where is Balaam's fourth oracle found, and what does it teach?",
+      back: ["Numbers 24:15-24.", "The Messiah will fulfill Israel's destiny."] },
+    { id: "fe-jephthah-daughter", week: 201, book: "Final Exam Review", label: "Significance", tag: "Fact", front: "What is the significance of Jephthah burning his daughter as a sacrifice?",
+      back: ["It shows how far the nation had fallen, and how Israel adopted the cultic rituals of the nations.", "(This answer is given on the study guide itself.)"] },
+    { id: "fe-saul-tests", week: 201, book: "Final Exam Review", label: "Significance", tag: "List", front: "What are the three tests of the king in 1 Samuel?",
+      back: ["1. 1 Samuel 13 — Saul offers the burnt offering himself instead of waiting for Samuel.", "2. 1 Samuel 14 — Saul's rash oath, which nearly costs his son Jonathan his life.", "3. 1 Samuel 15 — Saul spares Agag and the best of the Amalekites instead of devoting them to destruction, and is rejected as king.", "Saul fails each one, showing he is not the king Israel needs.", "(Not in your class notes yet — general background; the lecture may frame the three tests differently, so verify against your notes.)"] },
+
+    // Section: Function
+    { id: "fe-law-function", week: 202, book: "Final Exam Review", label: "Function", tag: "List", front: "What is the function of the Law?",
+      back: ["1. It applies creation theology and the principles of creation to Israel's life.", "2. It is designed to make an international impact.", "3. It cannot save Israel — it has an expiration date.", "(Compiled from your class notes — the lecture may state the function in one line, so verify.)"] },
+    { id: "fe-lifelong-nazirite", week: 202, book: "Final Exam Review", label: "Function", tag: "Fact", front: "What is the function of the life-long Nazirite?",
+      back: ["A life-long Nazirite (like Samson or Samuel) is set apart to God from birth as a living picture of total dedication and holiness — under the three Nazirite vows: no grape products, no going near the dead, no cutting hair.", "(The three vows are from your class notes; the rest is general background — verify against your notes.)"] },
+    { id: "fe-mosaic-covenant", week: 202, book: "Final Exam Review", label: "Function", tag: "Fact", front: "What kind of covenant is the Mosaic Covenant?",
+      back: ["An administrative covenant."] },
+    { id: "fe-davidic-covenant", week: 202, book: "Final Exam Review", label: "Function", tag: "Fact", front: "What is the function of the Davidic covenant?",
+      back: ["In 2 Samuel 7, God promises David an everlasting house (dynasty), throne, and kingdom through his seed — the royal line through which the promised Messiah-King will come.", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-leviticus-laws", week: 202, book: "Final Exam Review", label: "Function", tag: "Fact", front: "For an ancient Israelite, what are the laws in Leviticus the specific applications of?",
+      back: ["Creation theology and the principles of creation."] },
+
+    // Section: Purpose
+    { id: "fe-plagues-purpose", week: 203, book: "Final Exam Review", label: "Purpose", tag: "Fact", front: "What are the 10 plagues designed to do?",
+      back: ["Break Egypt and free Israel unto Yahweh."] },
+    { id: "fe-plagues-pantheon", week: 203, book: "Final Exam Review", label: "Purpose", tag: "Fact", front: "What are the 10 plagues designed to attack?",
+      back: ["The Egyptian pantheon."] },
+    { id: "fe-ten-commandments", week: 203, book: "Final Exam Review", label: "Purpose", tag: "Fact", front: "What is the purpose of the 10 commandments?",
+      back: ["They are the heart of the covenant's stipulations — telling a people God has already redeemed how to live as His holy nation, loving Him and loving their neighbor. (They are given to a saved people; the law cannot save.)", "(Not in your class notes yet — general background, tied to your notes that the law cannot save and that Deuteronomy 12–26 exposits the Ten Commandments; verify against your notes.)"] },
+    { id: "fe-day-of-atonement", week: 203, book: "Final Exam Review", label: "Purpose", tag: "List", front: "What two things does the Day of Atonement deal with?",
+      back: ["1. Israel's intentional sin", "2. It restarts the whole Levitical system once a year"] },
+
+    // Section: Structure
+    { id: "fe-plagues-structure", week: 204, book: "Final Exam Review", label: "Structure", tag: "List", front: "How are the 10 plagues structured?",
+      back: ["Plagues 1–3: annoying", "Plagues 4–6: damaging", "Plagues 7–9: life-threatening", 'Plague 10: the "atomic bomb"'] },
+    { id: "fe-judges-arranged", week: 204, book: "Final Exam Review", label: "Structure", tag: "Fact", front: "How is the Book of Judges arranged? Does the narrative always move chronologically?",
+      back: ["Thematically. The book is not necessarily always arranged chronologically."] },
+    { id: "fe-deut-12-26", week: 204, book: "Final Exam Review", label: "Structure", tag: "Fact", front: "What do the specific stipulations of Deuteronomy 12 through 26 exposit?",
+      back: ["The Ten Commandments. They have an intentional structure."] },
+
+    // Section: Memorize
+    { id: "fe-exodus-date", week: 205, book: "Final Exam Review", label: "Memorize", tag: "Fact", front: "What is the date of the Exodus?",
+      back: ["1446 BC."] },
+    { id: "fe-deut-6-4", week: 205, book: "Final Exam Review", label: "Memorize", tag: "Verse", front: "Hear, O Israel: Yahweh our God is ______ Yahweh. (Deuteronomy 6:4)",
+      back: ["“Hear, O Israel: Yahweh our God is **one** Yahweh.” (Deuteronomy 6:4)"] },
+    { id: "fe-burned-cities", week: 205, book: "Final Exam Review", label: "Memorize", tag: "List", front: "What three cities are recorded as being burned down in Joshua?",
+      back: ["1. Hazor", "2. Jericho", "3. Ai"] },
+    { id: "fe-east-jordan-tribes", week: 205, book: "Final Exam Review", label: "Memorize", tag: "List", front: "Which tribes lived east of the Jordan in Joshua?",
+      back: ["1. Reuben", "2. Gad", "3. The half-tribe of Manasseh", "(Not in your class notes yet — from Joshua 1:12–15, 13:8 and 22; verify against your notes.)"] },
+    { id: "fe-judges-cycle", week: 205, book: "Final Exam Review", label: "Memorize", tag: "List", front: "What cycle does Israel follow in Judges? (In order)",
+      back: ["1. Idolatry", "2. Punishment", "3. Repentance", "4. Deliverance", "5. Rest"] },
+
+    // Section: Key Verses & Chapters
+    { id: "fe-exodus-3-14", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Verse", front: "What does Exodus 3:14 say? (Know it word for word.)",
+      back: ["And God said to Moses, “I AM WHO I AM”; and He said, “Thus you shall say to the sons of Israel, ‘I AM has sent me to you.’” (Exodus 3:14)"] },
+    { id: "fe-exodus-17-14", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "Exodus 17:14 — who is the first nation to attack Israel after they leave Egypt?",
+      back: ["The Amalekites.", "God tells Moses to write it down: He will utterly blot out the memory of Amalek — the command Saul fails to carry out in 1 Samuel 15.", "(The second line is general background — verify against your notes.)"] },
+    { id: "fe-exodus-19-6", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Verse", front: "And you shall be to Me a ______ of ______ and a holy nation. (Exodus 19:6)",
+      back: ["And you shall be to Me a **kingdom** of **priests** and a holy nation. (Exodus 19:6)"] },
+    { id: "fe-leviticus-3-16", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "What does Leviticus 3:16 say about the fat of the peace offering?",
+      back: ["All fat is Yahweh's — the priest offers it up in smoke on the altar as a soothing aroma to God.", "(Not in your class notes yet — general background; verify against your notes and translation.)"] },
+    { id: "fe-leviticus-16", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "What does Leviticus 16 talk about?",
+      back: ["The Day of Atonement."] },
+    { id: "fe-numbers-11", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "In Numbers 11:29, what does Moses know is the solution to Israel's sin problem?",
+      back: ["The Holy Spirit."] },
+    { id: "fe-numbers-23-24", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "In Numbers 23-24, whom does God use to tell the world of the Messiah?",
+      back: ["Balaam, a pagan prophet."] },
+    { id: "fe-numbers-24-17", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "In Numbers 24:17, what announces the arrival of the Messiah?",
+      back: ["A star."] },
+    { id: "fe-numbers-25", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "In Numbers 25, to whom does God give an enduring covenant of priesthood?",
+      back: ["Phinehas and his descendants.", "(Background: Israel sins with the women of Moab and worships Baal of Peor; Phinehas's zeal stops the plague — verify against your notes.)"] },
+    { id: "fe-numbers-27-17", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "In Numbers 27:17, what must the leader of Israel be like?",
+      back: ["A shepherd."] },
+    { id: "fe-deut-6-4-teaches", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "List", front: "What two things does Deuteronomy 6:4 teach?",
+      back: ["1. Monotheism: that Yahweh is one", "2. The Godhead: that there is more than one person in the Godhead"] },
+    { id: "fe-deut-10-16", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "What does Deuteronomy 10:16 command Israel to circumcise?",
+      back: ["Their heart. “Circumcise your heart.”"] },
+    { id: "fe-deut-17", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "List", front: "Deuteronomy 17:14-20 is the law of the king. What three things does it prohibit?",
+      back: ["1. Gold", "2. Girls", "3. Horses"] },
+    { id: "fe-deut-18-18", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Verse", front: "I will raise up a ______ from among their brothers like ______, and I will put My words in his mouth, and he shall speak to them all that I command him. (Deuteronomy 18:18)",
+      back: ["“I will raise up a **prophet** from among their brothers like **you**, and I will put My words in his mouth, and he shall speak to them all that I command him.” (Deuteronomy 18:18, LSB)"] },
+    { id: "fe-deut-30-6", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Verse", front: "Moreover Yahweh your God will circumcise your ______ and the ______ of your ______, to ______ Yahweh your God with all your heart and with all your soul, so that you may live. (Deuteronomy 30:6)",
+      back: ["“Moreover Yahweh your God will circumcise your **heart** and the **heart** of your **seed**, to **love** Yahweh your God with all your heart and with all your soul, so that you may live.” (Deuteronomy 30:6, LSB)"] },
+    { id: "fe-joshua-2", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "In Joshua 2, Rahab is transferring her loyalty from whom to whom?",
+      back: ["From the king of Jericho to the one true King, Yahweh.", "Rahab has faith and believes in Yahweh."] },
+    { id: "fe-judges-21-25", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Verse", front: "In those days there was no ______ in Israel; everyone did what was ______ in his own ______. (Judges 21:25)",
+      back: ["“In those days there was no **king** in Israel; everyone did what was **right** in his own **eyes**.” (Judges 21:25, LSB)"] },
+    { id: "fe-ruth-1-16", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Verse", front: "For where you go, I will go, and where you lodge, I will lodge. Your ______ shall be my ______, and your ______, my ______. (Ruth 1:16)",
+      back: ["“For where you go, I will go, and where you lodge, I will lodge. Your **people** shall be my **people**, and your **God**, my **God**.” (Ruth 1:16)", "Ruth the Moabitess leaves her gods behind and joins herself to Naomi's people and to Yahweh.", "(Not in your class notes yet — check the wording against the translation used in class.)"] },
+    { id: "fe-ruth-2-10", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "In Ruth 2:10, what does Ruth ask Boaz?",
+      back: ["Why she has found favor in his sight that he should take notice of her, since she is a foreigner.", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-ruth-4-22", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "How does the Book of Ruth end in Ruth 4:22, and why does it matter?",
+      back: ["With the genealogy ending in David: “Obed fathered Jesse, and Jesse fathered David.”", "After Judges' “there was no king in Israel,” Ruth ends by pointing to the king.", "(Not in your class notes yet — general background tied to Judges 21:25; verify against your notes.)"] },
+    { id: "fe-1-samuel-15", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "What happens in 1 Samuel 15?",
+      back: ["Saul is told to devote the Amalekites to destruction, but he spares King Agag and the best of the livestock. Samuel tells him “to obey is better than sacrifice,” and Yahweh rejects Saul as king.", "(Not in your class notes yet — general summary; verify against your notes.)"] },
+    { id: "fe-2-samuel-7", week: 206, book: "Final Exam Review", label: "Key Verses & Chapters", tag: "Fact", front: "What happens in 2 Samuel 7?",
+      back: ["The Davidic covenant. David wants to build God a house (a temple), but God promises instead to build David a house — a dynasty — and to establish the throne of his seed's kingdom forever.", "(Not in your class notes yet — general summary; verify against your notes.)"] },
+
+    // Section: Themes
+    { id: "fe-theme-leviticus", week: 207, book: "Final Exam Review", label: "Themes", tag: "Fact", front: "What is the theological theme of Leviticus?",
+      back: ["God demands holiness."] },
+    { id: "fe-theme-numbers", week: 207, book: "Final Exam Review", label: "Themes", tag: "Fact", front: "What is the theological theme of Numbers?",
+      back: ["God refines the nation."] },
+    { id: "fe-theme-deuteronomy", week: 207, book: "Final Exam Review", label: "Themes", tag: "Fact", front: "What is the theological theme of Deuteronomy?",
+      back: ["God prepares the nation to be His nation in the land, and God renews His covenant with Israel."] },
+    { id: "fe-theme-joshua", week: 207, book: "Final Exam Review", label: "Themes", tag: "Fact", front: "What is the theological theme of Joshua?",
+      back: ["God conquers."] },
+    { id: "fe-theme-judges", week: 207, book: "Final Exam Review", label: "Themes", tag: "Fact", front: "What is the theological theme of Judges?",
+      back: ["God preserves the nation."] },
+    { id: "fe-theme-ruth", week: 207, book: "Final Exam Review", label: "Themes", tag: "List", front: "What are the two theological themes of Ruth?",
+      back: ["1. God preserves a remnant", "2. Judges' beautiful twin"] },
+    { id: "fe-theme-1-samuel", week: 207, book: "Final Exam Review", label: "Themes", tag: "Fact", front: "What is the theological theme of 1 Samuel?",
+      back: ["Your class notes don't have this yet — add the theme as it was stated in lecture.", "General summary: Israel moves from the judges to the monarchy; Saul is rejected, and God chooses David, a man after His own heart."] },
+    { id: "fe-theme-2-samuel", week: 207, book: "Final Exam Review", label: "Themes", tag: "Fact", front: "What is the theological theme of 2 Samuel?",
+      back: ["Your class notes don't have this yet — add the theme as it was stated in lecture.", "General summary: God establishes David's kingdom and makes an everlasting covenant with him (2 Samuel 7), but David's sin brings trouble on his house."] },
+
+    // Section: People
+    { id: "fe-merari", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: 'What was "Merari" responsible for?',
+      back: ["The structure of the tabernacle."] },
+    { id: "fe-kohath", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: 'What was "Kohath" responsible for?',
+      back: ["The innards of the tabernacle."] },
+    { id: "fe-gershon", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: 'What was "Gershon" responsible for?',
+      back: ["The outer part of the tabernacle."] },
+    { id: "fe-balaam", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Balaam?",
+      back: ["A pagan prophet whom God used to tell the world of the Messiah (Numbers 23–24)."] },
+    { id: "fe-balak", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Balak?",
+      back: ["The king of Moab who hired Balaam to curse Israel — but every time, God turned the curse into a blessing (Numbers 22–24).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-othniel", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Othniel?",
+      back: ["The first judge — Caleb's nephew from the tribe of Judah — who delivered Israel from Cushan-rishathaim, king of Mesopotamia (Judges 3:7–11). A model judge.", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-eglon", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Eglon?",
+      back: ["The very fat king of Moab who oppressed Israel; the left-handed judge Ehud killed him with a hidden sword (Judges 3:12–30).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-deborah", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Deborah?",
+      back: ["A prophetess and judge of Israel who called Barak to fight Sisera, the commander of Jabin king of Canaan (Judges 4–5).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-barak", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Barak?",
+      back: ["The commander who would only go to battle against Sisera if Deborah went with him — so the honor of killing Sisera went to a woman, Jael (Judges 4).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-jephthah", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Jephthah?",
+      back: ["A judge, the son of a harlot, who delivered Israel from the Ammonites — then kept a rash vow by burning his daughter as a sacrifice (Judges 11).", "That sacrifice shows how far the nation had fallen, and how Israel adopted the cultic rituals of the nations.", "(The first line is general background — verify against your notes.)"] },
+    { id: "fe-gideon", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Gideon?",
+      back: ["The judge God used to defeat the Midianites with only 300 men; he refused to be king, but his gold ephod became a snare to Israel (Judges 6–8).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-abimelech", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Abimelech?",
+      back: ["Gideon's son, who killed 70 of his brothers and made himself king at Shechem — a picture of the wrong kind of king (Judges 9).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-shamgar", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Shamgar?",
+      back: ["A judge who killed 600 Philistines with an oxgoad (Judges 3:31).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-samson", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Samson?",
+      back: ["The last judge in the Book of Judges — a life-long Nazirite who fought the Philistines, yet broke his vows and was betrayed by Delilah (Judges 13–16).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-phinehas", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Phinehas?",
+      back: ["Aaron's grandson (the son of Eleazar), whose zeal at Baal of Peor stopped the plague in Numbers 25.", "God gives Phinehas and his descendants an enduring covenant of priesthood.", "(The first line is general background — verify against your notes.)"] },
+    { id: "fe-eli", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Eli?",
+      back: ["The priest at Shiloh who raised Samuel. He failed to restrain his wicked sons, Hophni and Phinehas, and God judged his house (1 Samuel 1–4).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-joshua", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Joshua?",
+      back: ["Moses' successor, who led Israel across the Jordan and through the conquest of Canaan — the book whose theme is \"God conquers.\"", "(The first part is general background — verify against your notes.)"] },
+    { id: "fe-eleazar", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Eleazar?",
+      back: ["Aaron's son, who succeeded him as high priest. He served alongside Joshua in dividing the land, and he is the father of Phinehas.", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-zelophehad", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Whose daughters showcased the faith of the second generation and owned property in Israel?",
+      back: ["Zelophehad's daughters."] },
+    { id: "fe-ruth", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Ruth the Moabitess?",
+      back: ["A woman from Moab whose name means \"companion.\" She clings to Naomi and to Yahweh, marries Boaz, and becomes the great-grandmother of King David.", "(The marriage and David are general background — verify against your notes.)"] },
+    { id: "fe-boaz", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Boaz?",
+      back: ["The kinsman-redeemer from Bethlehem who marries Ruth and redeems Naomi's family line — the great-grandfather of King David.", "(Not in your class notes yet — general background; ties to your notes on redemption and levirate marriage; verify against your notes.)"] },
+    { id: "fe-saul", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was Saul?",
+      back: ["Israel's first king, from the tribe of Benjamin (and from Gibeah). He failed the tests of the king and was rejected by Yahweh (1 Samuel 15).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-david", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was David?",
+      back: ["The shepherd from the tribe of Judah whom God chose as king — a man after God's own heart — and with whom God made the Davidic covenant (2 Samuel 7).", "(Not in your class notes yet — general background; verify against your notes.)"] },
+    { id: "fe-exodus-pharaoh", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who is the pharaoh of the Exodus?",
+      back: ["Amenhotep II."] },
+    { id: "fe-moses-grandson", week: 208, book: "Final Exam Review", label: "People", tag: "Fact", front: "Who was the young Levite who led Micah and the tribe of Dan into idolatry?",
+      back: ["Jonathan, the grandson of Moses."] }
   ];
 
   // ---------- Multiple choice (Midterm Review only) ----------
@@ -2270,7 +2495,89 @@
     "c31-mara-name": { a: "Bitterness",
       w: ["Sweetness", "Companion", "Sorrow of heart"] },
     "c31-naomi-name": { a: "Sweetness",
-      w: ["Bitterness", "Companion", "Faithful"] }
+      w: ["Bitterness", "Companion", "Faithful"] },
+
+    // ===== Final Exam Review =====
+    // Cards that repeat a Class Notes card borrow its options through
+    // MC_SAME_AS below; these are the rest. Cards whose answer isn't in the
+    // class notes yet (1 and 2 Samuel themes) have no options, so they
+    // always ask for a typed answer.
+    "fe-sin-offering": { a: "Unintentional sin; it depicts penal substitution",
+      w: ["Intentional sin; it depicts penal substitution", "Unintentional sin; it depicts fellowship with God", "Intentional sin; it depicts total dedication to God"] },
+    "fe-law-points-demands": { a: "It demands obedience from a circumcised heart, and points to God doing what the law can't",
+      w: ["It demands perfect sacrifices, and points to the temple", "It demands outward ritual, and points to Israel's own strength", "It demands nothing new, and points back to the Abrahamic covenant"] },
+    "fe-jephthah-daughter": { a: "It shows how far the nation had fallen, and how Israel adopted the cultic rituals of the nations",
+      w: ["It shows that God requires a sacrifice to avert His wrath", "It shows that Israel kept its vows faithfully", "It shows that the judges were above the law"] },
+    "fe-saul-tests": { a: "Offering the sacrifice himself (ch. 13), his rash oath (ch. 14), and sparing Agag and the Amalekites (ch. 15)",
+      w: ["Fighting Goliath (ch. 17), sparing David (ch. 24), and consulting the medium (ch. 28)", "His anointing (ch. 10), his coronation (ch. 11), and his farewell speech (ch. 12)", "Gold (ch. 13), girls (ch. 14), and horses (ch. 15)"] },
+    "fe-law-function": { a: "It applies creation theology, is designed for an international impact, and cannot save",
+      w: ["It saves Israel, is designed for Israel only, and lasts forever", "It replaces creation theology with Egyptian law", "It gives the priests power over the king"] },
+    "fe-lifelong-nazirite": { a: "Set apart to God from birth as a living picture of total dedication",
+      w: ["Set apart to serve as a priest in the tabernacle", "Set apart to carry the ark of the covenant", "Set apart for a short vow of a few weeks"] },
+    "fe-davidic-covenant": { a: "It promises David an everlasting house, throne, and kingdom — the royal line of the Messiah",
+      w: ["It promises Israel the land of Canaan", "It administers Israel's life under the law at Sinai", "It promises worldwide stability after the flood"] },
+    "fe-ten-commandments": { a: "To tell a people God has already redeemed how to live as His holy nation",
+      w: ["To give Israel a way to earn their redemption from Egypt", "To replace the Abrahamic covenant", "To govern the nations around Israel"] },
+    "fe-plagues-structure": { a: "1–3 annoying, 4–6 damaging, 7–9 life-threatening, 10 the \"atomic bomb\"",
+      w: ["1–3 damaging, 4–6 annoying, 7–9 life-threatening, 10 the \"atomic bomb\"", "1–3 annoying, 4–6 life-threatening, 7–9 damaging, 10 the \"atomic bomb\"", "1–5 annoying, 6–9 damaging, 10 life-threatening"] },
+    "fe-east-jordan-tribes": { a: "Reuben, Gad, and the half-tribe of Manasseh",
+      w: ["Reuben, Simeon, and the half-tribe of Ephraim", "Dan, Gad, and Asher", "Judah, Benjamin, and the half-tribe of Manasseh"] },
+    "fe-exodus-17-14": { a: "The Amalekites",
+      w: ["The Philistines", "The Moabites", "The Midianites"] },
+    "fe-leviticus-3-16": { a: "All fat is Yahweh's",
+      w: ["All blood belongs to the priest", "The firstborn belongs to Yahweh", "The fat may be eaten by the offerer"] },
+    "fe-deut-17": { a: "Gold, girls, and horses",
+      w: ["Gold, idols, and chariots", "Wine, women, and war", "Silver, slaves, and horses"] },
+    "fe-joshua-2": { a: "From the king of Jericho to the one true King, Yahweh",
+      w: ["From her family to the spies", "From the gods of Canaan to Joshua", "From the king of Ai to the king of Jericho"] },
+    "fe-ruth-1-16": { a: "people … people … God … God",
+      w: ["land … land … king … king", "home … home … law … law", "people … people … king … king"] },
+    "fe-ruth-2-10": { a: "Why he has noticed her, since she is a foreigner",
+      w: ["Whether he will marry her", "Where she may glean next season", "Whether Naomi may return to Moab"] },
+    "fe-ruth-4-22": { a: "With a genealogy ending in David — pointing to the king",
+      w: ["With Naomi's death in Bethlehem", "With Ruth returning to Moab", "With a list of the judges of Israel"] },
+    "fe-1-samuel-15": { a: "Saul spares Agag and the best of the Amalekites, and Yahweh rejects him as king",
+      w: ["David is anointed king over all Israel", "The ark of the covenant is captured by the Philistines", "Samuel is called by God as a boy at Shiloh"] },
+    "fe-2-samuel-7": { a: "God promises to build David a house — an everlasting dynasty",
+      w: ["David brings the ark up to Jerusalem", "David sins with Bathsheba", "Solomon dedicates the temple"] },
+    "fe-balaam": { a: "A pagan prophet God used to tell the world of the Messiah",
+      w: ["The king of Moab who tried to curse Israel", "The priest whose zeal stopped the plague at Peor", "A judge who killed 600 Philistines"] },
+    "fe-balak": { a: "The king of Moab who hired Balaam to curse Israel",
+      w: ["A pagan prophet who blessed Israel", "The fat king of Moab killed by Ehud", "The Canaanite commander defeated by Barak"] },
+    "fe-othniel": { a: "The first judge, Caleb's nephew, who delivered Israel from Cushan-rishathaim",
+      w: ["The last judge, a life-long Nazirite", "The judge who defeated Midian with 300 men", "The judge who killed 600 Philistines with an oxgoad"] },
+    "fe-eglon": { a: "The fat king of Moab killed by the judge Ehud",
+      w: ["The king of Moab who hired Balaam", "The Canaanite commander killed by Jael", "Gideon's son who made himself king"] },
+    "fe-deborah": { a: "A prophetess and judge who called Barak to fight Sisera",
+      w: ["A Moabite woman who joined Naomi's people", "The woman who killed Sisera with a tent peg", "The Philistine woman who betrayed Samson"] },
+    "fe-barak": { a: "The commander who wouldn't fight Sisera unless Deborah came, so the honor went to a woman",
+      w: ["The judge who defeated Midian with 300 men", "The king of Canaan whose commander was Sisera", "The left-handed judge who killed Eglon"] },
+    "fe-jephthah": { a: "A judge who burned his daughter as a sacrifice to keep a rash vow",
+      w: ["A judge who defeated Midian with 300 men", "Gideon's son who killed 70 of his brothers", "A life-long Nazirite who fought the Philistines"] },
+    "fe-gideon": { a: "The judge who defeated Midian with 300 men, whose ephod became a snare",
+      w: ["The judge who killed 600 Philistines with an oxgoad", "Gideon's son who made himself king at Shechem", "The first judge, Caleb's nephew"] },
+    "fe-abimelech": { a: "Gideon's son who killed 70 brothers and made himself king at Shechem",
+      w: ["The judge who defeated Midian with 300 men", "The fat king of Moab killed by Ehud", "Israel's first king, from Benjamin"] },
+    "fe-shamgar": { a: "A judge who killed 600 Philistines with an oxgoad",
+      w: ["A judge who killed 1,000 Philistines with a donkey's jawbone", "The first judge, Caleb's nephew", "The commander who fought Sisera"] },
+    "fe-samson": { a: "A life-long Nazirite judge who fought the Philistines and was betrayed by Delilah",
+      w: ["The first judge, Caleb's nephew", "A judge who burned his daughter as a sacrifice", "The priest at Shiloh who raised Samuel"] },
+    "fe-phinehas": { a: "Aaron's grandson, whose zeal at Peor earned an enduring covenant of priesthood",
+      w: ["Aaron's son, who succeeded him as high priest", "Moses' grandson, who led Dan into idolatry", "The priest at Shiloh who raised Samuel"] },
+    "fe-eli": { a: "The priest at Shiloh who raised Samuel and failed to restrain his wicked sons",
+      w: ["Aaron's son, who succeeded him as high priest", "The prophet who anointed Saul and David", "Aaron's grandson, who stopped the plague at Peor"] },
+    "fe-joshua": { a: "Moses' successor, who led Israel into and through the conquest of Canaan",
+      w: ["Aaron's son, who succeeded him as high priest", "The first judge, Caleb's nephew", "Israel's first king, from Benjamin"] },
+    "fe-eleazar": { a: "Aaron's son, who succeeded him as high priest",
+      w: ["Aaron's grandson, whose zeal stopped the plague at Peor", "The priest at Shiloh who raised Samuel", "Moses' grandson, who led Dan into idolatry"] },
+    "fe-ruth": { a: "A woman from Moab, \"companion,\" who clings to Naomi and Yahweh",
+      w: ["A woman from Bethlehem whose name means \"sweetness\"", "A prophetess and judge of Israel", "A Canaanite who hid the spies in Jericho"] },
+    "fe-boaz": { a: "The kinsman-redeemer who marries Ruth — David's great-grandfather",
+      w: ["Naomi's husband, who died in Moab", "The nearer kinsman who refused to redeem", "Ruth's son and David's grandfather"] },
+    "fe-saul": { a: "Israel's first king, a Benjamite, rejected by Yahweh",
+      w: ["Israel's first king, from Judah, a man after God's own heart", "The last judge, a life-long Nazirite", "Gideon's son who made himself king at Shechem"] },
+    "fe-david": { a: "The king from Judah, a man after God's own heart, with whom God made an everlasting covenant",
+      w: ["Israel's first king, a Benjamite, rejected by Yahweh", "The prophet who anointed Saul", "The kinsman-redeemer who married Ruth"] }
   };
 
   // Class Notes cards that ask the same question as a Midterm Review card
@@ -2294,7 +2601,26 @@
     "c13-bethel-meaning": "mt-bethel", "c14-israel-name": "mt-israel-name", "c14-joseph-judah-lesson": "mt-joseph-judah-core-value",
     "c14-levirate-marriage": "mt-levirate-marriage", "c16-genesis49-prophecy": "mt-genesis-49-destiny", "c16-genesis-50-20": "mt-genesis-50-20",
     "c16-exodus-theme": "mt-theme-exodus", "c16-exodus-pharaoh": "mt-exodus-pharaoh", "c16-exodus-date": "mt-exodus-date",
-    "c16-exodus-dynasty": "mt-exodus-dynasty"
+    "c16-exodus-dynasty": "mt-exodus-dynasty",
+    // Final Exam Review cards that repeat a Class Notes card reuse its options.
+    "fe-tabernacle-design": "c20-tabernacle-eden", "fe-tabernacle-location": "c23-tabernacle-location", "fe-passover": "c18-passover-lesson",
+    "fe-gibeah": "c31-gibeah-sodom", "fe-grain-offering": "c22-grain-offering", "fe-burnt-offering": "c21-burnt-offering",
+    "fe-peace-offering": "c22-peace-offering", "fe-guilt-offering": "c22-guilt-offering-sin", "fe-central-campaign": "c29-central-campaign",
+    "fe-southern-campaign": "c29-southern-campaign", "fe-northern-campaign": "c30-northern-campaign", "fe-deut-constitution": "c26-constitution",
+    "fe-deut-sermon": "c26-sermon", "fe-penal-substitution": "c22-penal-substitution", "fe-oracle-1": "c25-oracle-1",
+    "fe-oracle-2": "c25-oracle-2", "fe-oracle-3": "c25-oracle-3", "fe-oracle-4": "c25-oracle-4",
+    "fe-mosaic-covenant": "c19-mosaic-covenant", "fe-leviticus-laws": "c21-law-creation-theology", "fe-plagues-purpose": "c18-plagues-purpose",
+    "fe-plagues-pantheon": "c18-plagues-pantheon", "fe-day-of-atonement": "c22-day-of-atonement", "fe-judges-arranged": "c30-judges-thematic",
+    "fe-deut-12-26": "c27-deuteronomy-12-26", "fe-exodus-date": "mt-exodus-date", "fe-deut-6-4": "c27-deuteronomy-6-4",
+    "fe-burned-cities": "c28-burned-cities", "fe-judges-cycle": "c30-judges-cycle", "fe-exodus-3-14": "c17-exodus-3-14",
+    "fe-exodus-19-6": "c19-exodus-19-6", "fe-leviticus-16": "c22-leviticus-16", "fe-numbers-11": "c24-numbers-11-29",
+    "fe-numbers-23-24": "c25-balaam", "fe-numbers-24-17": "c25-numbers-24-17", "fe-numbers-25": "c25-phinehas",
+    "fe-numbers-27-17": "c25-numbers-27-17", "fe-deut-6-4-teaches": "c27-deuteronomy-6-4-teaches", "fe-deut-10-16": "c27-deuteronomy-10-16",
+    "fe-deut-18-18": "c28-deuteronomy-18-18", "fe-deut-30-6": "c28-deuteronomy-30-6", "fe-judges-21-25": "c31-judges-21-25",
+    "fe-theme-leviticus": "c21-leviticus-theme", "fe-theme-numbers": "c23-numbers-theme", "fe-theme-deuteronomy": "c26-deuteronomy-theme",
+    "fe-theme-joshua": "c28-joshua-theme", "fe-theme-judges": "c30-judges-theme", "fe-theme-ruth": "c31-ruth-theme",
+    "fe-merari": "c23-merari", "fe-kohath": "c23-kohath", "fe-gershon": "c23-gershon",
+    "fe-zelophehad": "c25-zelophehad", "fe-exodus-pharaoh": "mt-exodus-pharaoh", "fe-moses-grandson": "c31-jonathan-levite"
   };
 
   function mcFor(item) {
@@ -2315,7 +2641,11 @@
   }
 
   var known = loadKnown();
-  var scope = "class"; // "class" (Genesis/Exodus, by day) | "midterm" (Midterm Review, by section) — its own tab
+  var scope = "class"; // "class" (by day) | "midterm" (Midterm Review, by section) | "final" (Final Exam Review, by section) — each its own tab
+  // The review tabs each show one compiled "book"; Class Notes shows every
+  // card that isn't in one of them.
+  var REVIEW_BOOKS = { midterm: "Midterm Review", final: "Final Exam Review" };
+  function isReviewBook(book) { return book === REVIEW_BOOKS.midterm || book === REVIEW_BOOKS.final; }
   var view = "quiz"; // "cards" | "list" | "quiz"
   var query = "";
   var currentIndex = 0;
@@ -2334,8 +2664,8 @@
   var quizRevealed = false;
   var quizTyped = "";
   var quizResults = []; // { id, correct }
-  var lastQuizScore = { class: null, midterm: null }; // { correct, total }, kept separately per tab
-  var quizFormat = { class: "typed", midterm: "mc" }; // per tab: "mc" (multiple choice) | "typed"
+  var lastQuizScore = { class: null, midterm: null, final: null }; // { correct, total }, kept separately per tab
+  var quizFormat = { class: "typed", midterm: "mc", final: "mc" }; // per tab: "mc" (multiple choice) | "typed"
   var quizMcOptions = null; // current question's shuffled options: [{ text, correct }]
   var quizMcPicked = -1; // index into quizMcOptions the user tapped, once revealed
 
@@ -2361,6 +2691,7 @@
   var viewQuizBtn = document.getElementById("viewQuizBtn");
   var scopeClassBtn = document.getElementById("scopeClassBtn");
   var scopeMidtermBtn = document.getElementById("scopeMidtermBtn");
+  var scopeFinalBtn = document.getElementById("scopeFinalBtn");
   var knownCountEl = document.getElementById("knownCount");
   var totalCountEl = document.getElementById("totalCount");
   var weekSummaryEl = document.getElementById("weekSummary");
@@ -2384,12 +2715,12 @@
   }
 
   // The current tab's slice of TERMS — Class Notes is everything except the
-  // Midterm Review set, Midterm Review is only that set. Cards/List/Quiz,
+  // review sets, and each review tab is only its own set. Cards/List/Quiz,
   // counts, and search all work from this instead of the full TERMS array,
-  // so the two tabs never mix.
+  // so the tabs never mix.
   function scopedTerms() {
     return TERMS.filter(function (t) {
-      return scope === "midterm" ? t.book === "Midterm Review" : t.book !== "Midterm Review";
+      return scope === "class" ? !isReviewBook(t.book) : t.book === REVIEW_BOOKS[scope];
     });
   }
 
@@ -2423,9 +2754,9 @@
 
   // A class group reads as "Class <date>" for an actual day of lecture, or
   // "Section <topic>" for a thematic grouping that isn't tied to one day
-  // (the Midterm Review book, organized by study-guide topic instead).
+  // (the review books, organized by study-guide topic instead).
   function groupWordFor(book) {
-    return book === "Midterm Review" ? "Section" : "Class";
+    return isReviewBook(book) ? "Section" : "Class";
   }
 
   function weekBook(w) {
@@ -2614,9 +2945,9 @@
     if (!quizSelectedBooks) quizSelectedBooks = new Set(books);
 
     // A single, scope-wide word for "Class" vs "Section" — both tabs are
-    // internally consistent (Class Notes is always classes, Midterm Review
+    // internally consistent (Class Notes is always classes, the review tabs
     // is always sections), so the instructional copy can just pick one.
-    var scopeWord = scope === "midterm" ? "Section" : "Class";
+    var scopeWord = scope === "class" ? "Class" : "Section";
     var scopeWordLower = scopeWord.toLowerCase();
     var scopeWordPluralLower = scopeWord === "Class" ? "classes" : "sections";
 
@@ -2680,7 +3011,7 @@
     mainEl.innerHTML =
       '<div class="quiz">' +
         '<div class="quiz-setup">' +
-          '<h2>' + (scope === "midterm" ? "Midterm practice quiz" : "Practice quiz") + '</h2>' +
+          '<h2>' + (scope === "midterm" ? "Midterm practice quiz" : scope === "final" ? "Final exam practice quiz" : "Practice quiz") + '</h2>' +
           '<p class="lead">' + leadBooksPart + leadHowPart + '</p>' +
           formatChips +
           bookChips +
@@ -3187,14 +3518,15 @@
   viewListBtn.addEventListener("click", function () { setView("list"); });
   viewQuizBtn.addEventListener("click", function () { setView("quiz"); });
 
-  // Switching tabs swaps the whole working set (Class Notes vs. Midterm
-  // Review), so the per-set selections reset rather than carrying over
+  // Switching tabs swaps the whole working set (Class Notes, Midterm
+  // Review, or Final Exam Review), so the per-set selections reset rather than carrying over
   // stale class/section picks or an in-progress quiz from the other tab.
   function setScope(s) {
     if (s === scope) return;
     scope = s;
     scopeClassBtn.setAttribute("aria-selected", String(s === "class"));
     scopeMidtermBtn.setAttribute("aria-selected", String(s === "midterm"));
+    scopeFinalBtn.setAttribute("aria-selected", String(s === "final"));
     query = "";
     searchInput.value = "";
     currentIndex = 0;
@@ -3208,6 +3540,7 @@
 
   scopeClassBtn.addEventListener("click", function () { setScope("class"); });
   scopeMidtermBtn.addEventListener("click", function () { setScope("midterm"); });
+  scopeFinalBtn.addEventListener("click", function () { setScope("final"); });
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {

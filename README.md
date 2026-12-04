@@ -1,6 +1,6 @@
 # OTSurvey1 — Old Testament Study Cards
 
-A self-contained study site for an Old Testament Survey course. It turns the class notes into flashcards and practice quizzes, so you can drill the material class by class and before the midterm.
+A self-contained study site for an Old Testament Survey course. It turns the class notes into flashcards and practice quizzes, so you can drill the material class by class and before the midterm and final.
 
 **Live site: [luteron2026.github.io/OTSurvey1](https://luteron2026.github.io/OTSurvey1/)**
 
@@ -8,6 +8,7 @@ A self-contained study site for an Old Testament Survey course. It turns the cla
 
 - **Class Notes** — cards from each class session, grouped by book (Genesis, Exodus, Leviticus, Numbers). New cards are added after each class.
 - **Midterm Review** — a separate set of cards for midterm prep.
+- **Final Review** — cards built from the final exam study guide, organized into its sections (Significance, Function, Purpose, Structure, Memorize, Key Verses & Chapters, Themes, People). Topics the class notes don't cover yet are marked "verify against your notes."
 - **Three ways to study** each set:
   - **Cards** — flip one at a time.
   - **List** — everything at once, grouped by book or section.
